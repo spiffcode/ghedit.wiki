@@ -1,43 +1,69 @@
-# Visual Studio Code - Open Source
+# GHEdit
 
-[![Build Status](https://travis-ci.org/Microsoft/vscode.svg?branch=master)](https://travis-ci.org/Microsoft/vscode) [![Build status](https://ci.appveyor.com/api/projects/status/vuhlhg80tj3e2a0l?svg=true)](https://ci.appveyor.com/project/VSCode/vscode)
+[GHEdit](https://spiffcode.github.io/ghedit/) is a fast, rich, open source code editor that runs great in web browsers. It's directly integrated with GitHub so
+you can work on your projects without installing anything.
 
-[VS Code](https://code.visualstudio.com) is a new type of tool that combines the simplicity of
-a code editor with what developers need for their core edit-build-debug cycle. Code
-provides comprehensive editing and debugging support, an extensibility model, and lightweight integration with existing tools.
+<a target="_blank" href="https://spiffcode.github.io/ghedit/">Try it!</a>
 
 <p align="center">
-  <img alt="VS Code in action" src="https://cloud.githubusercontent.com/assets/11839736/16642200/6624dde0-43bd-11e6-8595-c81885ba0dc2.png">
+  <img alt="GHEdit in action" src="https://spiffcode.github.io/ghedit/demo.gif">
 </p>
 
-The [`vscode`](https://github.com/microsoft/vscode) repository is where we do development and there are many ways you can participate in the project, for example:
+GHEdit is derived from Microsoft's [Visual Studio Code](https://code.visualstudio.com). We developed it to
+learn about web-based development environments and think it is useful enough to share.
 
-* [Submit bugs and feature requests](https://github.com/microsoft/vscode/issues) and help us verify as they are checked in
-* Review [source code changes](https://github.com/microsoft/vscode/pulls)
-* Review the [documentation](https://github.com/microsoft/vscode-docs) and make pull requests for anything from typos to new content
+# Features
 
-## Contributing
-If you are interested in fixing issues and contributing directly to the code base,
-please see the document [How to Contribute](https://github.com/Microsoft/vscode/wiki/How-to-Contribute), which covers the following:
+<ul>
+	<li>GitHub integration (view and edit repositories and files, <i>in place</i>)</li>
+	<li>Complete project explorer and text editor</li>
+	<li>Syntax highlighting and auto-complete for all major programming and markup languages</li>
+	<li>IntelliSense for Javascript, TypeScript, JSON</li>
+	<li>Project-wide search and replace</li>
+	<li>Fuzzy filename search</li>
+	<li>Side-by-side file comparison</li>
+	<li>Themes</li>
+	<li>Customizable Keyboard Shortcuts</li>
+	<li>Per-user, per-project customizable editor settings</li>
+	<li>Free and <a href='https://github.com/spiffcode/ghedit'>Open Source!</a></li>
+</ul>
 
-* [How to build and run from source](https://github.com/Microsoft/vscode/wiki/How-to-Contribute#build-and-run-from-source)
-* [The development workflow, including debugging and running tests](https://github.com/Microsoft/vscode/wiki/How-to-Contribute#development-workflow)
-* [Coding Guidelines](https://github.com/Microsoft/vscode/wiki/Coding-Guidelines)
-* [Submitting pull requests](https://github.com/Microsoft/vscode/wiki/How-to-Contribute#pull-requests)
+# Documentation
 
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+Read the [documentation and FAQ](https://spiffcode.github.io/ghedit/documentation.html).
 
-## Feedback
+# Developing
 
-* Ask a question on [Stack Overflow](http://stackoverflow.com/questions/tagged/vscode).
-* Request a feature on [User Voice](https://visualstudio.uservoice.com/forums/293070-visual-studio-code).
-* File a bug in [GitHub Issues](https://github.com/Microsoft/vscode/issues).
-* [Tweet](https://twitter.com/code) us with other feedback.
+#### INSTALLING SOURCE
+```bash
+# Clone this repository.
+git clone https://github.com/spiffcode/ghedit.git
 
-## Related Projects
-Many of the core components and extensions to Code live in their own repositories on GitHub. For example, the [node debug adapter](https://github.com/microsoft/vscode-node-debug) and the [mono debug adapter](https://github.com/microsoft/vscode-mono-debug).
+# Install npm packages
+cd <project_root>
+./scripts/npm.sh install
+cd <project_root>/ghedit
+npm install
 
-For a complete list, please see the [Related Projects](https://github.com/Microsoft/vscode/wiki/Related-Projects) page on our wiki.
+# Build
+cd <project_root>/ghedit
+npm run build
 
-## License
-[MIT](LICENSE.txt)
+# Build targets:
+# build - loose js files
+# build-opt - packed not minimized. Requires ?b=opt when on localhost.
+# build-min - packed and minimized. Requires ?b=min when on localhost.
+```
+
+#### RUNNING LOCALLY
+```bash
+npm run http-server
+```
+
+Now browse to [http://localhost:8000](http://localhost:8000)
+
+#### PUSHING TO GITHUB.IO
+```bash
+# Push the build-min version to github.io
+npm run push
+```
